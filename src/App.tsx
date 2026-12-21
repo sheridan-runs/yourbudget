@@ -149,13 +149,13 @@ function App() {
   const advice = getAdvice();
 
   return (
-    <div className="min-h-screen bg-finance-bg p-6 md:p-12 flex flex-col items-center font-sans">
+    <div className="min-h-screen bg-finance-bg px-4 py-6 sm:p-6 md:p-12 flex flex-col items-center font-sans">
       
       {/* Header */}
-      <header className="max-w-5xl w-full flex justify-between items-end mb-10 border-b border-white/10 pb-6">
+      <header className="max-w-5xl w-full flex justify-between items-end mb-6 sm:mb-10 border-b border-white/10 pb-5 sm:pb-6">
         <div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-2">Runway<span className="text-finance-blue">.Visualiser</span></h1>
-          <p className="text-slate-400">Privacy-first cash flow modelling. No bank connections.</p>
+          <p className="text-sm sm:text-base text-slate-400">Privacy-first cash flow modelling. No bank connections.</p>
         </div>
         <div className="hidden md:block text-right">
            <div className="text-xs uppercase tracking-widest text-slate-500 mb-1">Built by</div>
@@ -170,15 +170,15 @@ function App() {
         </div>
       </header>
 
-      <main className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+      <main className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 mb-12 sm:mb-20">
         
         {/* LEFT COLUMN: Inputs */}
-        <div className="lg:col-span-4 space-y-6">
-          <div className="bg-finance-card p-6 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden">
-            <h2 className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-6 flex items-center gap-2">
+        <div className="lg:col-span-4 space-y-4 sm:space-y-6">
+          <div className="bg-finance-card p-5 sm:p-6 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden">
+            <h2 className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-5 sm:mb-6 flex items-center gap-2">
               <DollarSign className="w-4 h-4" /> Core Financials
             </h2>
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               <div className="group">
                 <label className="block text-xs text-slate-500 mb-1 group-focus-within:text-finance-blue transition-colors">Current Cash</label>
                 <div className="relative">
@@ -231,7 +231,7 @@ function App() {
           </button>
 
           {showScenarios && (
-            <div className="bg-slate-900/50 p-6 rounded-2xl border border-finance-blue/30 animate-in slide-in-from-top-4 fade-in duration-300">
+            <div className="bg-slate-900/50 p-5 sm:p-6 rounded-2xl border border-finance-blue/30 animate-in slide-in-from-top-4 fade-in duration-300">
                <h2 className="text-xs uppercase tracking-wider text-finance-blue font-semibold mb-6 flex items-center gap-2"><TrendingUp className="w-4 h-4" /> Growth Scenarios</h2>
                <div className="space-y-6">
                   <div className="group">
@@ -271,8 +271,8 @@ function App() {
         </div>
 
         {/* RIGHT COLUMN */}
-        <div className="lg:col-span-8 space-y-6">
-          <div className="bg-finance-card p-8 rounded-2xl border border-white/5 relative overflow-hidden">
+        <div className="lg:col-span-8 space-y-4 sm:space-y-6">
+          <div className="bg-finance-card p-5 sm:p-8 rounded-2xl border border-white/5 relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
               <div className="space-y-1">
                  <div className="text-sm text-slate-400 mb-1 flex items-center gap-2"><Calendar className="w-4 h-4" /> Zero Cash Date</div>
@@ -308,7 +308,7 @@ function App() {
                  )}
                  
               </div>
-              <div className="text-right">
+              <div className="w-full md:w-auto text-left md:text-right border-t border-white/10 pt-4 md:border-0 md:pt-0">
                 <div className="text-sm text-slate-400 mb-1">Runway</div>
                 
                 {/* --- LOGIC LEVEL 2: The Number Display --- */}
@@ -321,24 +321,10 @@ function App() {
                   <span className="text-lg text-slate-500 font-sans font-normal"> Months</span>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-sm text-slate-400 mb-1">Runway</div>
-                
-                {/* --- LOGIC LEVEL 2: The Number Display --- */}
-                <div className={`text-4xl font-mono font-bold ${runwayMonths < 6 && runwayMonths !== Infinity ? 'text-finance-red' : 'text-white'}`}>
-                  
-                  {/* Logic: Show Infinity IF (Profitable OR J-Curve). Else show "36+" or Number */}
-                  {(revenue >= (fixedExpenses + (revenue * (cogsPercentage / 100))) || (runwayMonths === Infinity && endsProfitable)) 
-                    ? '∞' 
-                    : (runwayMonths > 36 ? '36+' : runwayMonths.toFixed(1))} 
-                  
-                  <span className="text-lg text-slate-500 font-sans font-normal"> Months</span>
-                </div>
-              </div>
             </div>
           </div>
 
-          <div className="bg-finance-card rounded-2xl border border-white/5 overflow-hidden flex flex-col h-[500px]">
+          <div className="bg-finance-card rounded-2xl border border-white/5 overflow-hidden flex flex-col h-[400px] sm:h-[500px]">
              <div className="p-2 bg-slate-900 border-b border-white/5">
                 <div className="flex bg-slate-800/50 p-1 rounded-xl">
                     <button onClick={() => setViewMode('chart')} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition-all ${viewMode === 'chart' ? 'bg-finance-blue text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}>
@@ -352,27 +338,27 @@ function App() {
              <div className="flex-grow min-h-0 relative"> 
                 {viewMode === 'table' ? (
                   <div className="absolute inset-0 overflow-auto">
-                    <table className="w-full text-left text-sm whitespace-nowrap">
+                    <table className="w-full text-left text-xs sm:text-sm whitespace-nowrap">
                        <thead className="bg-slate-900 sticky top-0 text-xs uppercase tracking-wider text-slate-500 font-semibold z-10">
                           <tr>
-                             <th className="p-4">Month</th><th className="p-4 text-right">Revenue</th><th className="p-4 text-right">Expenses</th><th className="p-4 text-right">Net Flow</th><th className="p-4 text-right">Balance</th>
+                             <th className="px-3 py-3 sm:p-4">Month</th><th className="px-3 py-3 sm:p-4 text-right">Revenue</th><th className="px-3 py-3 sm:p-4 text-right">Expenses</th><th className="px-3 py-3 sm:p-4 text-right">Net Flow</th><th className="px-3 py-3 sm:p-4 text-right">Balance</th>
                           </tr>
                        </thead>
                        <tbody className="divide-y divide-slate-800 font-mono text-slate-300">
                           {chartData.map((row) => (
                              <tr key={row.name} className={`hover:bg-slate-800/50 transition-colors ${row.isProjected ? 'bg-finance-blue/5' : ''}`}>
-                                <td className="p-4 font-sans text-white flex items-center gap-2">{row.fullDate}{row.isProjected && <div className="w-1.5 h-1.5 rounded-full bg-finance-blue" title="Forecast Active"></div>}</td>
-                                <td className="p-4 text-right text-finance-green">+${row.revenue.toLocaleString()}</td>
-                                <td className="p-4 text-right text-finance-red">-${row.expenses.toLocaleString()}</td>
-                                <td className={`p-4 text-right font-bold ${row.net >= 0 ? 'text-finance-green' : 'text-finance-red'}`}>{row.net >= 0 ? '+' : ''}{row.net.toLocaleString()}</td>
-                                <td className={`p-4 text-right font-bold ${row.balance < 0 ? 'text-finance-red' : 'text-white'}`}>${row.balance.toLocaleString()}</td>
+                                <td className="px-3 py-3 sm:p-4 font-sans text-white flex items-center gap-2"><span className="sm:hidden">{row.name}</span><span className="hidden sm:inline">{row.fullDate}</span>{row.isProjected && <div className="w-1.5 h-1.5 rounded-full bg-finance-blue" title="Forecast Active"></div>}</td>
+                                <td className="px-3 py-3 sm:p-4 text-right text-finance-green">+${row.revenue.toLocaleString()}</td>
+                                <td className="px-3 py-3 sm:p-4 text-right text-finance-red">-${row.expenses.toLocaleString()}</td>
+                                <td className={`px-3 py-3 sm:p-4 text-right font-bold ${row.net >= 0 ? 'text-finance-green' : 'text-finance-red'}`}>{row.net >= 0 ? '+' : ''}{row.net.toLocaleString()}</td>
+                                <td className={`px-3 py-3 sm:p-4 text-right font-bold ${row.balance < 0 ? 'text-finance-red' : 'text-white'}`}>${row.balance.toLocaleString()}</td>
                              </tr>
                           ))}
                        </tbody>
                     </table>
                   </div>
                 ) : (
-                  <div className="p-6 h-full">
+                  <div className="p-3 sm:p-6 h-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                         <defs>
@@ -392,10 +378,10 @@ function App() {
           </div>
 
           <a href="https://nurture.kiwi" target="_blank" rel="noopener noreferrer" className="block group">
-            <div className={`bg-gradient-to-r ${advice.bgGradient} border ${advice.borderColor} p-8 rounded-2xl hover:border-white/20 transition-all flex items-start gap-6 relative overflow-hidden`}>
+            <div className={`bg-gradient-to-r ${advice.bgGradient} border ${advice.borderColor} p-5 sm:p-8 rounded-2xl hover:border-white/20 transition-all flex items-start gap-4 sm:gap-6 relative overflow-hidden`}>
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-              <div className={`p-3 rounded-xl bg-slate-950/50 backdrop-blur border border-white/10 ${advice.iconColor} shrink-0`}><TrendingUp className="w-6 h-6" /></div>
-              <div className="flex-grow z-10">
+              <div className={`p-2.5 sm:p-3 rounded-xl bg-slate-950/50 backdrop-blur border border-white/10 ${advice.iconColor} shrink-0`}><TrendingUp className="w-6 h-6" /></div>
+              <div className="flex-grow min-w-0 z-10">
                 <h3 className={`font-bold text-lg mb-2 ${advice.iconColor}`}>{advice.title}</h3>
                 <p className="text-slate-300 text-sm leading-relaxed mb-4 max-w-xl">{advice.text}</p>
                 <div className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-finance-blue transition-colors">{advice.cta} <ExternalLink className="w-4 h-4" /></div>
@@ -406,18 +392,18 @@ function App() {
       </main>
 
       {/* METHODOLOGY & FAQ SECTION - Static Grid (No Jumps) */}
-      <section className="max-w-6xl mx-auto mb-16">
-        <div className="bg-slate-800 rounded-xl border border-slate-700 p-6 md:p-10 shadow-xl">
+      <section className="w-full max-w-6xl mx-auto mb-12 sm:mb-16">
+        <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 sm:p-6 md:p-10 shadow-xl">
           
-          <div className="text-center space-y-3 mb-10">
+          <div className="text-center space-y-3 mb-6 sm:mb-10">
             <h2 className="text-2xl font-bold text-white">Methodology & FAQ</h2>
             <p className="text-slate-400">How we protect your data and calculate your runway.</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             
             {/* Card 1: Privacy (Most Important) */}
-            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-6 hover:border-blue-500/30 transition-colors">
+            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-5 sm:p-6 hover:border-blue-500/30 transition-colors">
               <h3 className="text-slate-200 font-bold mb-3">Is my financial data safe?</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
                 <strong>Yes. YourBudget is "Local-First".</strong> We do not have a database. The numbers you type live only in your browser's local memory (Local Storage). We cannot see, store, or share your data even if we wanted to.
@@ -425,7 +411,7 @@ function App() {
             </div>
 
             {/* NEW: Card 2: Net Burn (Updated for COGS) */}
-            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-6 hover:border-blue-500/30 transition-colors">
+            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-5 sm:p-6 hover:border-blue-500/30 transition-colors">
               <h3 className="text-slate-200 font-bold mb-3">How do I calculate Net Burn Rate?</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
                 Net Burn Rate is the actual cash you lose each month. Our visualizer calculates this by taking your Monthly Revenue, subtracting your Variable Costs (COGS) to find your Gross Profit, and then subtracting your Fixed Expenses.
@@ -436,7 +422,7 @@ function App() {
             </div>
 
             {/* Card 3: Zero Cash Date */}
-            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-6 hover:border-blue-500/30 transition-colors">
+            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-5 sm:p-6 hover:border-blue-500/30 transition-colors">
               <h3 className="text-slate-200 font-bold mb-3">What is a "Zero Cash Date"?</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
                 Your Zero Cash Date is the estimated calendar day your startup will run out of money. Investors typically expect you to start fundraising <strong>6-9 months</strong> before this date hits to avoid leverage loss.
@@ -444,7 +430,7 @@ function App() {
             </div>
 
             {/* Card 4: Runway */}
-            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-6 hover:border-blue-500/30 transition-colors">
+            <div className="bg-slate-900/50 rounded-lg border border-slate-700/50 p-5 sm:p-6 hover:border-blue-500/30 transition-colors">
               <h3 className="text-slate-200 font-bold mb-3">How much runway should I have?</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
                 Standard advice is <strong>18 to 24 months</strong> after a fresh funding round. If you drop below 6 months of runway, you are in the "Danger Zone" where fundraising becomes exponentially harder.
@@ -456,8 +442,8 @@ function App() {
       </section>
 
     {/* FOOTER & SEO CONTENT (Trust Signals) */}
-      <footer className="border-t border-white/5 bg-slate-900/50 py-12">
-        <div className="max-w-4xl mx-auto px-6 grid md:grid-cols-3 gap-8 mb-12">
+      <footer className="border-t border-white/5 bg-slate-900/50 py-10 sm:py-12">
+        <div className="max-w-4xl mx-auto px-2 sm:px-6 grid md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12">
             <div className="space-y-2">
                 <h3 className="text-white font-bold flex items-center gap-2"><Lock className="w-4 h-4 text-finance-green" /> Privacy First</h3>
                 <p className="text-sm text-slate-400">All data stays in your browser. No databases, no bank connections, no tracking.</p>
