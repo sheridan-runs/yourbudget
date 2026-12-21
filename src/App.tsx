@@ -321,20 +321,6 @@ function App() {
                   <span className="text-lg text-slate-500 font-sans font-normal"> Months</span>
                 </div>
               </div>
-              <div className="w-full md:w-auto text-left md:text-right border-t border-white/10 pt-4 md:border-0 md:pt-0">
-                <div className="text-sm text-slate-400 mb-1">Runway</div>
-                
-                {/* --- LOGIC LEVEL 2: The Number Display --- */}
-                <div className={`text-4xl font-mono font-bold ${runwayMonths < 6 && runwayMonths !== Infinity ? 'text-finance-red' : 'text-white'}`}>
-                  
-                  {/* Logic: Show Infinity IF (Profitable OR J-Curve). Else show "36+" or Number */}
-                  {(revenue >= (fixedExpenses + (revenue * (cogsPercentage / 100))) || (runwayMonths === Infinity && endsProfitable)) 
-                    ? '∞' 
-                    : (runwayMonths > 36 ? '36+' : runwayMonths.toFixed(1))} 
-                  
-                  <span className="text-lg text-slate-500 font-sans font-normal"> Months</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -361,7 +347,7 @@ function App() {
                        <tbody className="divide-y divide-slate-800 font-mono text-slate-300">
                           {chartData.map((row) => (
                              <tr key={row.name} className={`hover:bg-slate-800/50 transition-colors ${row.isProjected ? 'bg-finance-blue/5' : ''}`}>
-                                <td className="px-3 py-3 sm:p-4 font-sans text-white flex items-center gap-2">{row.fullDate}{row.isProjected && <div className="w-1.5 h-1.5 rounded-full bg-finance-blue" title="Forecast Active"></div>}</td>
+                                <td className="px-3 py-3 sm:p-4 font-sans text-white flex items-center gap-2"><span className="sm:hidden">{row.name}</span><span className="hidden sm:inline">{row.fullDate}</span>{row.isProjected && <div className="w-1.5 h-1.5 rounded-full bg-finance-blue" title="Forecast Active"></div>}</td>
                                 <td className="px-3 py-3 sm:p-4 text-right text-finance-green">+${row.revenue.toLocaleString()}</td>
                                 <td className="px-3 py-3 sm:p-4 text-right text-finance-red">-${row.expenses.toLocaleString()}</td>
                                 <td className={`px-3 py-3 sm:p-4 text-right font-bold ${row.net >= 0 ? 'text-finance-green' : 'text-finance-red'}`}>{row.net >= 0 ? '+' : ''}{row.net.toLocaleString()}</td>
